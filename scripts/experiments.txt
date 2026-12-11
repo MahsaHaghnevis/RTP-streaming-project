@@ -1,0 +1,45 @@
+# Experiment list (one line per run). Read by run_experiments.sh.
+# Columns:  ID | report section | short name | sender options | buffer ms | netem | screenshot (y/n)
+# Baseline B0 = H.264 1000 kbit/s, 640x480, 30 fps, Opus 64 kbit/s, buffer 100 ms, clean network.
+# Only ONE factor differs from B0 in each run (one-factor-at-a-time design).
+# Jitter runs use a 50 ms base delay: netem cannot add +/- jitter around 0 ms.
+E00|B|baseline||100|clear|y
+E01|C|vbitrate500|--video-bitrate 500|100|clear|n
+E02|C|vbitrate2000|--video-bitrate 2000|100|clear|n
+E03|C|vbitrate4000|--video-bitrate 4000|100|clear|y
+E04|C|res1280x720|--width 1280 --height 720|100|clear|n
+E05|C|fps15|--fps 15|100|clear|y
+E06|C|abitrate32|--audio-bitrate 32|100|clear|n
+E07|C|abitrate128|--audio-bitrate 128|100|clear|n
+E08|C|codec_vp8|--video-codec vp8|100|clear|y
+E09|C|codec_pcmu|--audio-codec pcmu|100|clear|n
+E10|C|live_params|LIVE_PARAMS|100|clear|y
+E11|C|live_codecs|LIVE_CODECS|100|clear|y
+E12|D|delay50||100|delay 50ms|n
+E13|D|delay100||100|delay 100ms|y
+E14|D|delay200||100|delay 200ms|n
+E15|D|jitter10||100|delay 50ms 10ms|n
+E16|D|jitter30||100|delay 50ms 30ms|y
+E17|D|jitter50||100|delay 50ms 50ms|n
+E18|D|loss1||100|loss 1%|n
+E19|D|loss2||100|loss 2%|n
+E20|D|loss5||100|loss 5%|y
+E21|D|rate1mbit||100|rate 1mbit|y
+E22|D|rate2mbit||100|rate 2mbit|n
+E23|D|rate5mbit||100|rate 5mbit|n
+E24|D|reorder25||100|delay 10ms reorder 25% 50%|y
+E25|E|buf20_clean||20|clear|n
+E26|E|buf50_clean||50|clear|n
+E27|E|buf100_clean||100|clear|n
+E28|E|buf200_clean||200|clear|n
+E29|E|buf500_clean||500|clear|n
+E30|E|buf20_jitter30||20|delay 50ms 30ms|y
+E31|E|buf50_jitter30||50|delay 50ms 30ms|n
+E32|E|buf100_jitter30||100|delay 50ms 30ms|n
+E33|E|buf200_jitter30||200|delay 50ms 30ms|n
+E34|E|buf500_jitter30||500|delay 50ms 30ms|y
+E35|E|buf20_loss2||20|loss 2%|n
+E36|E|buf50_loss2||50|loss 2%|n
+E37|E|buf100_loss2||100|loss 2%|n
+E38|E|buf200_loss2||200|loss 2%|n
+E39|E|buf500_loss2||500|loss 2%|n
